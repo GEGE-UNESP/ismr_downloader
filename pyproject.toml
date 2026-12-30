@@ -17,6 +17,11 @@ dependencies = [
   "urllib3"
 ]
 
+[project.optional-dependencies]
+mcp = [
+  "mcp>=1.2.0"
+]
+
 classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
@@ -31,6 +36,7 @@ Issues = "https://github.com/GEGE-UNESP/ismr_downloader/issues"
 
 [project.scripts]
 ismr-downloader = "ismr_downloader.__main__:main"
+ismr-downloader-mcp = "ismr_downloader.mcp_server:main"
 
 [build-system]
 requires = ["setuptools>=61.0"]
