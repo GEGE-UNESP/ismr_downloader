@@ -5,19 +5,10 @@ from dotenv import load_dotenv
 
 from ismr_downloader.client import create_session
 from ismr_downloader.auth import AuthManager
+from ismr_downloader.config import API_BASE, DATA_ENDPOINTS, LOGIN_URL
 from ismr_downloader.downloader import Downloader
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-
-API_BASE = "https://api-ismrquerytool.fct.unesp.br/api/v1"
-LOGIN_URL = f"{API_BASE}/user/token"
-
-DATA_ENDPOINTS = {
-    "ismr": "data/download/ismr",
-    "sbf": "data/download/sbf",
-    "rinex": "data/download/rinex",
-    "ismr1min": "products/download/1min-ismr",
-}
 
 
 def main():
