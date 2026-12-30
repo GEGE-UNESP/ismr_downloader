@@ -332,6 +332,51 @@ In this setup:
 
 ---
 
+---
+
+# MCP Server (Model Context Protocol)
+
+`ismr-downloader` includes an optional **Model Context Protocol (MCP)** server so researchers can query stations, inspect scintillation calendars, and download GNSS/ISMR datasets from any MCP-compatible client with built-in volume guardrails.
+
+### 1. Install with MCP support
+
+```bash
+pip install "ismr-downloader[mcp]"
+```
+
+### 2. Configure your MCP client
+
+Pass credentials strictly via environment variables (never inside prompts):
+
+```json
+{
+  "mcpServers": {
+    "ismr-downloader": {
+      "command": "ismr-downloader-mcp",
+      "env": {
+        "ISMR_EMAIL": "your_email@example.com",
+        "ISMR_PASSWORD": "your_password",
+        "ISMR_OUTPUT_DIR": "/path/to/ismr_downloads",
+        "ISMR_MCP_MAX_DAYS": "31",
+        "ISMR_MCP_MAX_STATIONS": "5"
+      }
+    }
+  }
+}
+```
+
+### Available MCP Tools
+
+| Tool | Description |
+|------|-------------|
+| `list_stations` | Lists GNSS/ISMR stations (`active_only`, `search`). |
+| `check_download_permissions` | Checks authentication, download permissions, and active limits. |
+| `plan_download` | Dry-run: computes chunks, request counts, and checks guardrails without downloading. |
+| `download_data` | Downloads `ismr`, `ismr1min`, `sbf`, or `rinex` files to disk and returns a compact JSON summary + `no_data_intervals`. |
+| `get_calendar_s4` | Queries daily S4 scintillation averages for a station (`year`, optional `month`). |
+
+---
+
 # License
 
 MIT License.
