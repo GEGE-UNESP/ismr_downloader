@@ -1,6 +1,6 @@
 [project]
 name = "ismr_downloader"
-version = "0.1.4"
+version = "0.2.0"
 description = "Downloader for ISMR Query Tool (RINEX, ISMR, 1min-ISMR, SBF)"
 authors = [
   { name = "GEGE-UNESP", email = "suportgege@gmail.com" }
@@ -17,17 +17,17 @@ dependencies = [
   "urllib3"
 ]
 
-[project.optional-dependencies]
-mcp = [
-  "mcp>=1.2.0"
-]
-
 classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
   "Operating System :: OS Independent",
   "Intended Audience :: Science/Research",
   "Topic :: Scientific/Engineering :: GIS",
+]
+
+[project.optional-dependencies]
+mcp = [
+  "mcp>=1.2.0"
 ]
 
 [project.urls]

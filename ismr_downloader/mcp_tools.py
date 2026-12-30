@@ -191,7 +191,9 @@ def plan_download_tool(
     start_dt = normalize_datetime(start, is_start=True)
     end_dt = normalize_datetime(end, is_start=False)
     if end_dt < start_dt:
-        raise ValueError(f"end ({end}) must be greater than or equal to start ({start}).")
+        raise ValueError(
+            f"end ({end}) must be greater than or equal to start ({start})."
+        )
 
     total_days = (end_dt.date() - start_dt.date()).days + 1
     chunks = list(daterange_chunks(start_dt, end_dt, max_days=max_days))
@@ -281,9 +283,7 @@ def download_data_tool(
     )
 
     try:
-        files = downloader.download(
-            plan["stations"], start, end, save_dir=target_dir
-        )
+        files = downloader.download(plan["stations"], start, end, save_dir=target_dir)
     except SystemExit as exc:
         return {
             "status": "aborted",

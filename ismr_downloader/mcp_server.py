@@ -18,7 +18,7 @@ def create_mcp_server():
     except ImportError as exc:
         raise SystemExit(
             "The optional 'mcp' dependency is not installed. "
-            "Install it with: pip install \"ismr-downloader[mcp]\""
+            'Install it with: pip install "ismr-downloader[mcp]"'
         ) from exc
 
     # Ensure logs and tqdm never write to stdout (reserved for MCP JSON-RPC stdio)

@@ -15,7 +15,13 @@ from ismr_downloader.mcp_tools import (
 )
 
 
-def make_cfg(tmpdir: str, email="user@example.com", password="secret", max_days=31, max_stations=5) -> McpConfig:
+def make_cfg(
+    tmpdir: str,
+    email="user@example.com",
+    password="secret",
+    max_days=31,
+    max_stations=5,
+) -> McpConfig:
     return McpConfig(
         api_base="https://api.example.test/api/v1",
         login_url="https://api.example.test/api/v1/user/token",
@@ -68,7 +74,9 @@ class TestMcpTools(unittest.TestCase):
             with self.assertRaises(ValueError):
                 plan_download_tool(["PRU2;rm -rf"], "2025-11-01", "2025-11-02", cfg=cfg)
             with self.assertRaises(ValueError):
-                plan_download_tool(["PRU2"], "2025-11-01", "2025-11-02", data_type="invalid", cfg=cfg)
+                plan_download_tool(
+                    ["PRU2"], "2025-11-01", "2025-11-02", data_type="invalid", cfg=cfg
+                )
             with self.assertRaises(ValueError):
                 plan_download_tool(["PRU2"], "2025-11-10", "2025-11-01", cfg=cfg)
 
@@ -76,9 +84,29 @@ class TestMcpTools(unittest.TestCase):
     def test_list_stations_filters(self, mock_create_session):
         mock_resp = MagicMock()
         mock_resp.json.return_value = [
-            {"name": "PRU2", "status": "t", "city": "Presidente Prudente", "uf": "SP", "partner": "UNESP", "lat_": -22.1, "long_": -51.4},
-            {"name": "OLD1", "status": "f", "city": "Old City", "uf": "SP", "partner": "UNESP"},
-            {"name": "MOR3", "status": "t", "city": "Manaus", "uf": "AM", "partner": "INCT"},
+            {
+                "name": "PRU2",
+                "status": "t",
+                "city": "Presidente Prudente",
+                "uf": "SP",
+                "partner": "UNESP",
+                "lat_": -22.1,
+                "long_": -51.4,
+            },
+            {
+                "name": "OLD1",
+                "status": "f",
+                "city": "Old City",
+                "uf": "SP",
+                "partner": "UNESP",
+            },
+            {
+                "name": "MOR3",
+                "status": "t",
+                "city": "Manaus",
+                "uf": "AM",
+                "partner": "INCT",
+            },
         ]
         mock_session = MagicMock()
         mock_session.get.return_value = mock_resp
@@ -146,7 +174,9 @@ class TestMcpTools(unittest.TestCase):
             with open(no_data_csv, "w", encoding="utf-8", newline="") as f:
                 w = csv.writer(f)
                 w.writerow(["dataset", "station", "start", "end", "message"])
-                w.writerow(["ISMR", "MOR3", "2025-11-01", "2025-11-02", "No data available"])
+                w.writerow(
+                    ["ISMR", "MOR3", "2025-11-01", "2025-11-02", "No data available"]
+                )
 
             mock_dl = MagicMock()
             mock_dl.download.return_value = [fake_file]
@@ -167,7 +197,9 @@ class TestMcpTools(unittest.TestCase):
 
     @patch("ismr_downloader.mcp_tools.Downloader")
     @patch("ismr_downloader.mcp_tools._get_authenticated_session")
-    def test_download_data_handles_system_exit_gracefully(self, mock_get_auth, mock_dl_cls):
+    def test_download_data_handles_system_exit_gracefully(
+        self, mock_get_auth, mock_dl_cls
+    ):
         mock_get_auth.return_value = (MagicMock(), MagicMock())
         with tempfile.TemporaryDirectory() as tmp:
             cfg = make_cfg(tmp)
